@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 50 800 600" width="800" height="600">
+  <title>虚构的示例楼层</title>
+  <g id="units" stroke="#34495e" fill="#d7ebfa" stroke-width="3">
+    <polygon id="A01" points="140,90 380,90 380,290 140,290 140,90"/>
+    <rect id="A02" x="400" y="90" width="260" height="200"/>
+  </g>
+  <g id="labels" fill="#23374a" text-anchor="middle">
+    <text id="label-A01" x="260" y="190">虚构东室</text>
+    <text id="label-A02" x="530" y="190">虚构西室</text>
+  </g>
+  <g id="desks" fill="#336699">
+    <circle id="desk-01" data-unit="A01" cx="190" cy="140" r="5"/>
+    <circle id="desk-02" data-unit="A02" cx="460" cy="140" r="5"/>
+  </g>
+  <g id="corridors" fill="#cdd5dc">
+    <polygon id="passage-01" points="140,310 660,310 660,365 140,365"/>
+  </g>
+  <g id="common" fill="#c1dbc8">
+    <polygon id="lounge-01" points="140,385 350,385 350,535 140,535"/>
+  </g>
+</svg>
