@@ -1,0 +1,37 @@
+name: Verify floor plan importer v1
+on:
+  push:
+    branches: [codex/verify-delivery-v1]
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      DELIVERED_SHA: 08db47289d4a79d46482b5edd54b9ca630c309b5
+    steps:
+      - name: Fetch the delivered source from the public repository
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth=1 https://github.com/superbigtomato/floorplan-svg-import.git "$DELIVERED_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$DELIVERED_SHA"
+          git rev-parse HEAD
+      - name: Run all seven unit tests
+        run: |
+          python3 --version
+          python3 -m unittest -v
+      - name: Compare the converted SVG with the reference JSON
+        run: |
+          python3 floor_import.py examples/floor.svg --catalog examples/units.json --out "$RUNNER_TEMP/floor.json"
+          cmp "$RUNNER_TEMP/floor.json" examples/floor.json
+      - name: Verify that an unknown unit leaves the previous output intact
+        run: |
+          printf '%s\n' '["A01"]' > "$RUNNER_TEMP/units.json"
+          status=0
+          python3 floor_import.py examples/floor.svg --catalog "$RUNNER_TEMP/units.json" --out "$RUNNER_TEMP/floor.json" 2>"$RUNNER_TEMP/error.txt" || status=$?
+          test "$status" -eq 2
+          grep -F A02 "$RUNNER_TEMP/error.txt"
+          cmp "$RUNNER_TEMP/floor.json" examples/floor.json
